@@ -219,6 +219,16 @@ button {
   color: #49320a;
 }
 
+#envYoushi {
+  background: linear-gradient(135deg, #7ee2a8, #1d7a4a);
+  color: #0b2e1c;
+}
+
+#envKiki {
+  background: linear-gradient(135deg, #ff5e78, #8f1230);
+  color: white;
+}
+
 .envelope:hover {
   transform: translateY(-5px);
   box-shadow: 0 0 25px #ffffff55;
@@ -327,6 +337,13 @@ button {
   box-shadow: 0 0 30px #d49a1688;
 }
 
+.letter-card.green {
+  --shine: #a5f2c7;
+  background: linear-gradient(145deg, #123d26, #08170f);
+  border-color: #7ee2a8;
+  box-shadow: 0 0 30px #2d996655;
+}
+
 .close-letter {
   margin-top: 25px;
 }
@@ -409,7 +426,7 @@ footer {
   </div>
 
   <p class="description">
-    Four people, four letters, one little universe.
+    Six people, six letters, one little universe.
   </p>
 
   <p class="choose">
@@ -470,6 +487,13 @@ footer {
       <h3>youshi</h3>
       <span class="initial">Y</span>
     </div>
+
+    <div class="envelope" id="envKiki"
+         onclick="openLetter('Kiki')">
+      <span class="emoji">✉</span>
+      <h3>kiki</h3>
+      <span class="initial">K</span>
+    </div>
   </div>
 
   <!-- PERSONAL LETTER -->
@@ -525,12 +549,20 @@ const friends = {
     name: "Thebos12 💛",
     id: "Dabous",
     message: `دبوس الجميل كنتمنى ليك أيام زوينة ويتحقق ليك داكشي اللي كتتمناه كامل ياربي يكون عامك جميل ومليان فرحة ونجاحات ولحظات حلوة تستاهلها 💛🩷`
-  }
- ,GREEN55 : {
+  },
+
+  GREEN55: {
     name: "Youshi 💚",
-    message: "كل عام ونتا بألف خير أزين، وتحقق كاع اللي كتتمناه، وبعّد من مافيا، ماشي تقرا عندي، نقصدك 🌚♥️",
-    page: "Youshi.html"
-}
+    id: "Youshi",
+    message: `كل عام ونتا بألف خير أزين، وتحقق كاع اللي كتتمناه، وبعّد من مافيا، ماشي تقرا عندي، نقصدك 🌚♥️`
+  },
+
+  CRIMSON07: {
+    name: "Kiki ❤️",
+    id: "Kiki",
+    message: `Happy New Year! 🎉✨
+Wishing you a year full of happiness, success, love, and beautiful moments. May all your dreams come true! ❤️🥂`
+  }
 
 };
 
@@ -644,7 +676,8 @@ function lockEnvelopes() {
     "Morder",
     "Vexia",
     "Dabous",
-    "Youshi"
+    "Youshi",
+    "Kiki"
   ];
 
   allFriends.forEach(function(person) {
@@ -703,7 +736,8 @@ function openLetter(person) {
     Morder: "dark",
     Vexia: "red",
     Dabous: "gold",
-    Youshi:"GREEN"
+    Youshi: "green",
+    Kiki: "red"
   };
 
   card.classList.add(themes[person]);
