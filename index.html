@@ -424,7 +424,7 @@ footer {
 
     <h2>✨ The surprise is coming ✨</h2>
 
-    <p>رسائلكم غادي تتحل نهار 1 يناير 2027 💌</p>
+    <p>رسائلكم تفتح يوم 1 يناير 2027 💌</p>
 
     <div id="countdown">Loading...</div>
 
@@ -464,6 +464,12 @@ footer {
       <span class="initial">T</span>
     </div>
 
+    <div class="envelope" id="envYoushi"
+         onclick="openLetter('Youshi')">
+      <span class="emoji">✉</span>
+      <h3>youshi</h3>
+      <span class="initial">Y</span>
+    </div>
   </div>
 
   <!-- PERSONAL LETTER -->
@@ -520,6 +526,11 @@ const friends = {
     id: "Dabous",
     message: `دبوس الجميل كنتمنى ليك أيام زوينة ويتحقق ليك داكشي اللي كتتمناه كامل ياربي يكون عامك جميل ومليان فرحة ونجاحات ولحظات حلوة تستاهلها 💛🩷`
   }
+ ,GREEN55 : {
+    name: "Youshi 💚",
+    message: "كل عام ونتا بألف خير أزين، وتحقق كاع اللي كتتمناه، وبعّد من مافيا، ماشي تقرا عندي، نقصدك 🌚♥️",
+    page: "Youshi.html"
+}
 
 };
 
@@ -632,7 +643,8 @@ function lockEnvelopes() {
     "Navier",
     "Morder",
     "Vexia",
-    "Dabous"
+    "Dabous",
+    "Youshi"
   ];
 
   allFriends.forEach(function(person) {
@@ -690,7 +702,8 @@ function openLetter(person) {
     Navier: "blue",
     Morder: "dark",
     Vexia: "red",
-    Dabous: "gold"
+    Dabous: "gold",
+    Youshi:"GREEN"
   };
 
   card.classList.add(themes[person]);
@@ -754,7 +767,7 @@ function openLetter(person) {
 
 /* CLOSE LETTER */
 
-function closeLetter() {
+ function closeLetter() {
 
   document.getElementById("letterArea").style.display = "none";
 
