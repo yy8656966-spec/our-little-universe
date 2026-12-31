@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  background: #15090e;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 35px 20px;
+}
+
+/* LOGIN PAGE */
+
+#loginPage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #351629, #15090e);
+}
+
+.login-box {
+  width: 100%;
+  max-width: 370px;
+  padding: 35px 22px;
+  border: 1px solid #c84b76;
+  border-radius: 20px;
+  background: #211019;
+  box-shadow: 0 0 30px #c84b7655;
+}
+
+.login-box h1 {
+  color: #d84b7b;
+  font-size: 29px;
+}
+
+.login-box p {
+  color: #e7cbd5;
+  line-height: 1.8;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 18px 0;
+  border: 1px solid #d84b7b;
+  border-radius: 12px;
+  background: #130b10;
+  color: white;
+  text-align: center;
+  font-size: 17px;
+}
+
+button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 12px;
+  background: #d84b7b;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#error {
+  color: #ff9eb8;
+}
+
+/* MAIN PAGE */
+
+#mainPage {
+  background: #15090e;
+}
+
+.main-title {
+  color: #c94773;
+  font-size: 42px;
+  letter-spacing: 4px;
+  margin-top: 65px;
+  line-height: 1.3;
+}
+
+.subtitle {
+  color: #d8c4ca;
+  font-size: 21px;
+  margin-top: 30px;
+  line-height: 1.8;
+}
+
+.welcome {
+  margin-top: 100px;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.description {
+  font-size: 22px;
+  margin-top: 30px;
+}
+
+.choose {
+  margin-top: 45px;
+  font-size: 19px;
+}
+
+/* COUNTDOWN */
+
+.countdown-box {
+  max-width: 450px;
+  margin: 35px auto;
+  padding: 22px 12px;
+  border: 1px solid #c94773;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #301522, #180b12);
+  box-shadow: 0 0 20px #c9477355;
+}
+
+.countdown-box h2 {
+  color: #e76b98;
+  font-size: 21px;
+}
+
+#countdown {
+  color: #ffd1e0;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 20px 0;
+  line-height: 1.8;
+}
+
+#countdownStatus {
+  color: #e9cbd8;
+}
+
+/* ENVELOPES */
+
+.envelopes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 650px;
+  margin: 65px auto 35px;
+}
+
+.envelope {
+  min-height: 220px;
+  padding: 30px 10px;
+  border-radius: 14px;
+  border: 2px solid #ffffff55;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.envelope .emoji {
+  font-size: 43px;
+  margin-bottom: 25px;
+}
+
+.envelope h3 {
+  font-size: 24px;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+  margin: 8px 0;
+}
+
+.envelope .initial {
+  font-size: 24px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+}
+
+#envNavier {
+  background: linear-gradient(135deg, #d9eaff, #4d91dc);
+  color: #142d4d;
+}
+
+#envMorder {
+  background: linear-gradient(135deg, #142b4d, #050911);
+  color: white;
+}
+
+#envVexia {
+  background: linear-gradient(135deg, #c51c42, #650b25);
+  color: white;
+}
+
+#envDabous {
+  background: linear-gradient(135deg, #ffe77c, #d9a51c);
+  color: #49320a;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #ffffff55;
+}
+
+.envelope.locked {
+  opacity: .45;
+  filter: grayscale(.7);
+  cursor: not-allowed;
+}
+
+/* PERSONAL LETTER */
+
+#letterArea {
+  display: none;
+  max-width: 430px;
+  margin: 45px auto;
+}
+
+.letter-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 350px;
+  padding: 35px 20px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #241522, #16090d);
+  border: 1px solid #ffb6c5;
+  box-shadow: 0 0 25px #ffb6c555;
+  line-height: 2;
+}
+
+.letter-card h2,
+.letter-card p,
+.letter-card button {
+  position: relative;
+  z-index: 2;
+}
+
+.letter-card h2 {
+  color: var(--shine);
+  font-size: 23px;
+}
+
+#letterMessage {
+  color: white;
+  font-size: 17px;
+  white-space: pre-wrap;
+  margin-top: 25px;
+}
+
+.floating-star {
+  position: absolute;
+  z-index: 1;
+  bottom: -30px;
+  left: var(--left);
+  color: var(--shine);
+  font-size: var(--size);
+  opacity: 0;
+  animation: flyStar var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  pointer-events: none;
+}
+
+@keyframes flyStar {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: .9;
+  }
+  85% {
+    opacity: .9;
+  }
+  100% {
+    transform: translateY(-400px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.letter-card.blue {
+  --shine: #8ecaff;
+  background: linear-gradient(145deg, #102b50, #07101f);
+  border-color: #8ecaff;
+  box-shadow: 0 0 30px #438ac077;
+}
+
+.letter-card.dark {
+  --shine: #b7d9ff;
+  background: linear-gradient(145deg, #101b36, #03050c);
+  border-color: #8ba9d9;
+  box-shadow: 0 0 30px #30446a99;
+}
+
+.letter-card.red {
+  --shine: #ff9ab5;
+  background: linear-gradient(145deg, #7e102c, #250713);
+  border-color: #ff809e;
+  box-shadow: 0 0 30px #ed668277;
+}
+
+.letter-card.gold {
+  --shine: #ffe18a;
+  background: linear-gradient(145deg, #60430c, #211506);
+  border-color: #e6bd58;
+  box-shadow: 0 0 30px #d49a1688;
+}
+
+.close-letter {
+  margin-top: 25px;
+}
+
+footer {
+  margin-top: 55px;
+  padding-bottom: 25px;
+  color: #bba9ce;
+  font-size: 14px;
+}
+
+@media (max-width: 380px) {
+  .main-title {
+    font-size: 34px;
+  }
+
+  .envelopes {
+    gap: 14px;
+  }
+
+  .envelope {
+    min-height: 190px;
+  }
+
+  .envelope h3 {
+    font-size: 19px;
+  }
+
+  #countdown {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage" class="page">
+
+  <div class="login-box">
+
+    <h1>OUR LITTLE UNIVERSE ✨</h1>
+
+    <p>A little secret is waiting for you 💌</p>
+
+    <input
+      type="text"
+      id="password"
+      placeholder="Enter your secret code"
+      autocomplete="off"
+    >
+
+    <button onclick="login()">
+      Unlock Universe 🔐
+    </button>
+
+    <p id="error"></p>
+
+  </div>
+
+</section>
+
+
+<!-- MAIN PAGE -->
+
+<section id="mainPage" class="page hidden">
+
+  <h1 class="main-title">
+    OUR LITTLE<br>UNIVERSE
+  </h1>
+
+  <p class="subtitle">
+    A little world made for us ✨
+  </p>
+
+  <div class="welcome">
+    مرحبا بكم في عالمنا الصغير 💗
+  </div>
+
+  <p class="description">
+    Four people, four letters, one little universe.
+  </p>
+
+  <p class="choose">
+    اختار ظرفك واكتشف المفاجأة 💌
+  </p>
+
+  <p id="accessText"></p>
+
+  <!-- COUNTDOWN -->
+
+  <div class="countdown-box">
+
+    <h2>✨ The surprise is coming ✨</h2>
+
+    <p>رسائلكم غادي تتحل نهار 1 يناير 2027 💌</p>
+
+    <div id="countdown">Loading...</div>
+
+    <p id="countdownStatus"></p>
+
+  </div>
+
+  <!-- ENVELOPES -->
+
+  <div class="envelopes">
+
+    <div class="envelope" id="envNavier"
+         onclick="openLetter('Navier')">
+      <span class="emoji">✉</span>
+      <h3>navier</h3>
+      <span class="initial">N</span>
+    </div>
+
+    <div class="envelope" id="envMorder"
+         onclick="openLetter('Morder')">
+      <span class="emoji">✉</span>
+      <h3>morder</h3>
+      <span class="initial">M</span>
+    </div>
+
+    <div class="envelope" id="envVexia"
+         onclick="openLetter('Vexia')">
+      <span class="emoji">✉</span>
+      <h3>vexia</h3>
+      <span class="initial">V</span>
+    </div>
+
+    <div class="envelope" id="envDabous"
+         onclick="openLetter('Dabous')">
+      <span class="emoji">✉</span>
+      <h3>thebos12</h3>
+      <span class="initial">T</span>
+    </div>
+
+  </div>
+
+  <!-- PERSONAL LETTER -->
+
+  <div id="letterArea">
+
+    <div class="letter-card" id="letterCard">
+
+      <h2 id="letterTitle"></h2>
+
+      <p id="letterMessage"></p>
+
+      <button class="close-letter" onclick="closeLetter()">
+        Close letter 💌
+      </button>
+
+    </div>
+
+  </div>
+
+  <footer>
+    Made with love ✨ Our Little Universe
+  </footer>
+
+</section>
+
+
+<script>
+
+/* FRIENDS AND MESSAGES */
+
+const friends = {
+
+  BLUE27: {
+    name: "Navier 💙",
+    id: "Navier",
+    message: `ندى كنحبك الله يحفظك ليا أزين ويخليك ديما فرحانة ومبسوطة وياربي حتى حاجة ما تفرقنا وتبقى الضحكة ديالك منورة أيامك ديما ♥️♥️🌹`
+  },
+
+  DARK42: {
+    name: "Morder 🖤",
+    id: "Morder",
+    message: `مراد الله يحفظك ليا ويخليك ديما بخير وفرحان كنتمنى ليك عام زوين وتحقق فيه كلشي اللي كتتمناه وإن شاء الله نبقاو ديما مجموعين وما تفرقنا حتى حاجة 💙`
+  },
+
+  RED13: {
+    name: "Vexia ❤️",
+    id: "Vexia",
+    message: `هدى كنبغيك بزاف أهدى كنتمنى ليك السعادة والفرحة ديما الله يحفظك ليا أزين ويخليك ديما معايا ♥️♥️`
+  },
+
+  GOLD99: {
+    name: "Thebos12 💛",
+    id: "Dabous",
+    message: `دبوس الجميل كنتمنى ليك أيام زوينة ويتحقق ليك داكشي اللي كتتمناه كامل ياربي يكون عامك جميل ومليان فرحة ونجاحات ولحظات حلوة تستاهلها 💛🩷`
+  }
+
+};
+
+let currentFriend = null;
+
+
+/* OPENING DATE */
+
+const openingDate = new Date(2027, 0, 1, 0, 0, 0);
+
+
+/* CHECK IF LETTERS ARE UNLOCKED */
+
+function lettersAreOpen() {
+  return new Date() >= openingDate;
+}
+
+
+/* COUNTDOWN */
+
+function updateCountdown() {
+
+  const now = new Date();
+  const difference = openingDate - now;
+
+  const countdown = document.getElementById("countdown");
+  const status = document.getElementById("countdownStatus");
+
+  if (difference <= 0) {
+
+    countdown.textContent = "🎉 The wait is over!";
+
+    status.textContent = "Your letters are now unlocked! 💌";
+
+    return;
+
+  }
+
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  countdown.textContent =
+    days + " Days : " +
+    hours + " Hours : " +
+    minutes + " Min : " +
+    seconds + " Sec";
+
+  status.textContent = "The surprise is still locked 🔒";
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+
+/* LOGIN */
+
+function login() {
+
+  const input = document.getElementById("password");
+
+  const code = input.value.trim().toUpperCase();
+
+  if (friends[code]) {
+
+    currentFriend = friends[code].id;
+
+    document.getElementById("loginPage").classList.add("hidden");
+
+    document.getElementById("mainPage").classList.remove("hidden");
+
+    document.getElementById("error").textContent = "";
+
+    document.getElementById("accessText").textContent =
+      "Welcome " + friends[code].name + " 💌";
+
+    lockEnvelopes();
+
+    window.scrollTo(0, 0);
+
+  } else {
+
+    document.getElementById("error").textContent =
+      "Wrong code! Try again 🔒";
+
+  }
+
+}
+
+
+/* LOCK OTHER ENVELOPES */
+
+function lockEnvelopes() {
+
+  const allFriends = [
+    "Navier",
+    "Morder",
+    "Vexia",
+    "Dabous"
+  ];
+
+  allFriends.forEach(function(person) {
+
+    const envelope = document.getElementById("env" + person);
+
+    if (person !== currentFriend) {
+
+      envelope.classList.add("locked");
+
+    } else {
+
+      envelope.classList.remove("locked");
+
+    }
+
+  });
+
+}
+
+
+/* OPEN PERSONAL LETTER */
+
+function openLetter(person) {
+
+  if (!lettersAreOpen()) {
+
+    alert("🔒 The letters will open on January 1, 2027!");
+
+    return;
+
+  }
+
+  if (person !== currentFriend) {
+
+    alert("This letter is not yours 🔒");
+
+    return;
+
+  }
+
+  const code = Object.keys(friends).find(function(key) {
+
+    return friends[key].id === currentFriend;
+
+  });
+
+  const friend = friends[code];
+
+  const card = document.getElementById("letterCard");
+
+  card.className = "letter-card";
+
+  const themes = {
+    Navier: "blue",
+    Morder: "dark",
+    Vexia: "red",
+    Dabous: "gold"
+  };
+
+  card.classList.add(themes[person]);
+
+  document.getElementById("letterTitle").textContent =
+    "A letter for " + friend.name;
+
+  document.getElementById("letterMessage").textContent =
+    friend.message;
+
+  /* CREATE FLYING STARS */
+
+  card.querySelectorAll(".floating-star").forEach(function(star) {
+
+    star.remove();
+
+  });
+
+  const symbols = ["✦", "✧", "✨", "⋆", "★"];
+
+  for (let i = 0; i < 22; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "floating-star";
+
+    star.textContent = symbols[i % symbols.length];
+
+    star.style.setProperty(
+      "--left",
+      Math.random() * 95 + "%"
+    );
+
+    star.style.setProperty(
+      "--size",
+      (12 + Math.random() * 18) + "px"
+    );
+
+    star.style.setProperty(
+      "--duration",
+      (4 + Math.random() * 5) + "s"
+    );
+
+    star.style.setProperty(
+      "--delay",
+      (-Math.random() * 8) + "s"
+    );
+
+    card.appendChild(star);
+
+  }
+
+  document.getElementById("letterArea").style.display = "block";
+
+  document.getElementById("letterArea").scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
+
+
+/* CLOSE LETTER */
+
+function closeLetter() {
+
+  document.getElementById("letterArea").style.display = "none";
+
+}
+
+
+/* ENTER KEY */
+
+document.getElementById("password").addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Enter") {
+
+      login();
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>

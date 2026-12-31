@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For Morder</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #03050b, #142b50);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.letter {
+    background: #101827;
+    color: #e3eaff;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 22px;
+    border: 1px solid #30476b;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 35px #00000088;
+}
+
+h1 { color: #8daee8; font-size: 25px; }
+
+.message { line-height: 2; font-size: 16px; }
+
+button {
+    background: #263f68;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #1b2b45;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+a { color: #a9c5fa; }
+
+.star {
+    position: fixed;
+    color: #75aaff;
+    font-size: 24px;
+    text-shadow: 0 0 5px white, 0 0 12px #4b8fff, 0 0 20px #4b8fff;
+    animation: float 4s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(-25px); opacity: 1; }
+}
+
+.envelope {
+    position: relative;
+    width: 190px;
+    height: 125px;
+    margin: 35px auto 15px;
+    cursor: pointer;
+    perspective: 600px;
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: #142b50;
+    border-radius: 5px;
+}
+
+.env-letter {
+    position: absolute;
+    background: #e3eaff;
+    color: #142b50;
+    width: 160px;
+    height: 105px;
+    left: 15px;
+    top: 5px;
+    border-radius: 5px;
+    z-index: 1;
+    transition: transform 1s;
+    font-size: 13px;
+}
+
+.env-letter span { font-size: 25px; }
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    background: #263f68;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background: #5275a8;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.7s;
+    z-index: 3;
+}
+
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .env-letter {
+    transform: translateY(-85px);
+}
+
+.hint { color: #a9c5fa; font-size: 13px; }
+</style>
+</head>
+
+<body>
+
+<div class="star" style="top:10%;left:15%;">✦</div>
+<div class="star" style="top:25%;right:12%;">✧</div>
+<div class="star" style="bottom:20%;left:10%;">✦</div>
+<div class="star" style="bottom:10%;right:18%;">✧</div>
+
+<div class="letter">
+
+    <div class="envelope" onclick="openEnvelope()">
+        <div class="env-back"></div>
+        <div class="env-letter">
+            <span>🖤</span>
+            <p> مراد الله يحفظك ليا ويخليك ديما بخير وفرحان، كنتمنى ليك عام زوين وتحقق فيه كلشي اللي كتتمناه</p>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+    </div>
+
+    <p class="hint">Tap the envelope to open it ✨</p>
+
+    <h1>Dear Morder</h1>
+    <p>Welcome to your little corner 🖤</p>
+
+    <div class="message">
+        Even in a universe full of stars,
+        some people have their own light.
+        <br><br>
+        شكراً على وجودك في هاد العالم الصغير،
+        ونتمنى ليك عام جديد جميل.
+    </div>
+
+    <button onclick="showSurprise()">Open your surprise ✨</button>
+
+    <div id="surprise">
+        <h3>A wish for you 🖤</h3>
+        أتمنى ليك سنة فيها النجاح،
+        الراحة، وأخبار زوينة.
+        <br>
+        Happy New Year 2027!
+    </div>
+
+    <p><a href="index.html">← Back to our universe</a></p>
+
+</div>
+
+<script>
+function openEnvelope() {
+    document.querySelector(".envelope").classList.toggle("open");
+}
+
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For Navier</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #071a35, #dceaff);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.letter {
+    background: #f7faff;
+    color: #19345b;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 22px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 35px #06142a66;
+}
+
+h1 {
+    color: #3268a8;
+    font-size: 25px;
+}
+
+.symbol {
+    font-size: 50px;
+    margin: 15px;
+}
+
+.message {
+    line-height: 2;
+    font-size: 16px;
+}
+
+button {
+    background: #3268a8;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #e4efff;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+a {
+    color: #3268a8;
+}
+.star {
+    position: fixed;
+    color: #4b8fff;
+    font-size: 24px;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #4b8fff,
+        0 0 20px #4b8fff;
+    animation: float 4s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-25px);
+        opacity: 1;
+    }
+}
+  .envelope {
+    position: relative;
+    width: 190px;
+    height: 125px;
+    margin: 35px auto 15px;
+    cursor: pointer;
+    perspective: 600px;
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: #3268a8;
+    border-radius: 5px;
+}
+
+.env-letter {
+    position: absolute;
+    background: white;
+    color: #3268a8;
+    width: 160px;
+    height: 105px;
+    left: 15px;
+    top: 5px;
+    border-radius: 5px;
+    z-index: 1;
+    transition: transform 1s;
+    font-size: 13px;
+}
+
+.env-letter span {
+    font-size: 25px;
+}
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    background: #5b91d0;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background: #8bb8ed;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.7s;
+    z-index: 3;
+}
+
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .env-letter {
+    transform: translateY(-85px);
+}
+
+.hint {
+    color: #3268a8;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+  <div class="star" style="top:10%;left:15%;">✦</div>
+<div class="star" style="top:25%;right:12%;">✧</div>
+<div class="star" style="bottom:20%;left:10%;">✦</div>
+<div class="star" style="bottom:10%;right:18%;">✧</div>
+
+<div class="letter">
+
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="env-back"></div>
+    <div class="env-letter">
+        <span>💙</span>
+        <p>ندى، كنحبك! الله يحفظك ليا أزين ويخليك ديما فرحانة، ويا ربي حتى حاجة ما تفرقنا ونبقاو ديما مجموعين ♥️♥️🌹</p>
+    </div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+</div>
+
+<p class="hint">Tap the envelope to open it ✨</p>
+
+    <h1>Dear Navier</h1>
+
+    <p>مرحبا بك في مساحتك الصغيرة 💙</p>
+
+    <div class="message">
+        Some people make the internet
+        feel a little less lonely.
+
+        <br><br>
+
+        هادي رسالة صغيرة ليك،
+        وذكرى جميلة من سنة 2026.
+    </div>
+
+    <button onclick="showSurprise()">
+        Open your surprise ✨
+    </button>
+
+    <div id="surprise">
+        <h3>A little wish for you 💙</h3>
+        أتمنى تكون سنتك الجديدة مليئة
+        بالأشياء الجميلة واللحظات السعيدة.
+        <br>
+        Happy New Year 2027!
+    </div>
+
+    <p><a href="index.html">← Back to our universe</a></p>
+
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+  function openEnvelope() {
+    document.querySelector(".envelope").classList.toggle("open");
+  }
+</script>
+
+</body>
+</html>

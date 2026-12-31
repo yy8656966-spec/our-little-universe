@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For Vexia</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #350510, #a71935);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.letter {
+    background: #fff5f5;
+    color: #641326;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 22px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 35px #21000888;
+}
+h1 { color: #a71935; font-size: 25px; }
+.symbol { font-size: 50px; margin: 15px; }
+.message { line-height: 2; font-size: 16px; }
+button {
+    background: #a71935;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    margin-top: 20px;
+}
+#surprise {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #ffe3e8;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+a { color: #a71935; }
+  .star {
+    position: fixed;
+    color: #4b8fff;
+    font-size: 24px;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #4b8fff,
+        0 0 20px #4b8fff;
+    animation: float 4s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-25px);
+        opacity: 1;
+    }
+}
+  .envelope {
+    position: relative;
+    width: 260px;
+    height: 160px;
+    margin: 35px auto;
+    background: #a71935;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: #7c1029;
+    z-index: 1;
+}
+
+.env-letter {
+    position: absolute;
+    width: 90%;
+    height: 125px;
+    left: 5%;
+    bottom: 5px;
+    background: #fff;
+    color: #641326;
+    border-radius: 5px;
+    padding: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.7s ease;
+    z-index: 2;
+    font-size: 13px;
+}
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    background: #d83250;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background: #ef6178;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.6s;
+    z-index: 4;
+}
+
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .env-letter {
+    opacity: 1;
+    transform: translateY(-65px);
+    z-index: 5;
+}
+</style>
+</head>
+<body>
+  <div class="star" style="top:10%;left:15%;">✦</div>
+<div class="star" style="top:25%;right:12%;">✧</div>
+<div class="star" style="bottom:20%;left:10%;">✦</div>
+<div class="star" style="bottom:10%;right:18%;">✧</div>
+<div class="letter">
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="env-back"></div>
+    <div class="env-letter">
+    <span>❤️</span>
+    <p>
+        هدى، الله يحفظك ليا، ويا ربي حتى حاجة ما تفرقنا.
+        ياربي تعيشي أيام وسنوات كلها فرح وسعادة.
+        كنحبك، مكنعرفش نعبر على شحال،
+        ولكن راه كنبغيك والله. ♥️
+    </p>
+    </div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+</div>
+
+<p class="hint">Tap the envelope to open it ✨</p>
+    <h1>Dear Vexia</h1>
+    <p>مرحبا بك في عالمك الصغير ❤️</p>
+    <div class="message">
+        A little message for someone special
+        in our little universe.
+        <br><br>
+        شكراً لأنك كنت جزءاً من ذكريات
+        هاد السنة، ونتمنى نشوفوك ديما بخير.
+    </div>
+    <button onclick="showSurprise()">Open your surprise ✨</button>
+    <div id="surprise">
+        <h3>A little wish for you ❤️</h3>
+        أتمنى يكون عامك مليئاً بالفرح
+        والنجاحات واللحظات الجميلة.
+        <br>
+        Happy New Year 2027!
+    </div>
+    <p><a href="index.html">← Back to our universe</a></p>
+</div>
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+  function openEnvelope() {
+    const envelope = document.querySelector(".envelope");
+    envelope.classList.toggle("open");
+}
+
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+</script>
+  <script>
+function openEnvelope() {
+  document.querySelector('.envelope').classList.toggle('open');
+}
+function showSurprise() {
+  document.getElementById('surprise').style.display = 'block';
+}
+  </script>
+</body>
+</html>
